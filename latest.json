@@ -1,210 +1,255 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "source": "idx-bandarmologi screener (Remora framework)",
-  "generated_at": "2026-12-14T18:12:02.306613",
-  "signal_count": 11,
+  "generated_at": "2026-12-15T18:12:02.430602",
+  "signal_count": 13,
   "signals": {
-    "ITMG": {
+    "ABMM": {
+      "ticker": "ABMM",
+      "timestamp": "2026-12-15T18:05:34.842230",
       "risk_flags": [
-        "AK (UBS) net sell -1.99B hari ini + konsisten net sell di 7d/30d — smart money asing distribusi",
-        "ZP (Maybank) net sell -2.36B hari ini, pola distribusi tier-1 multilayer",
-        "BK (JP Morgan) net sell -1.53B hari ini — BERLAWANAN dengan kasus DSSA (di sini JP Morgan JUAL, bukan beli)",
-        "YU (CGS) + BB (Verdhana) net sell -1.82B + -2.77B hari ini — distribusi terkoordinasi 5 broker tier-1",
-        "Close 24925 DI BAWAH POC 25000 meski tape buy_sell_ratio 3.57 — tape bullish tapi harga gagal tutup di atas POC = distribusi terselubung via bid palsu",
-        "Depth ratio 0.10 (bid 270 lot vs offer 2628 lot, 10 level) — supply SANGAT dominan di kedalaman buku",
-        "Tape akumulasi di 25000 (net +570K) TAPI close malah turun ke 24925 — bid di 25000 kemungkinan ditarik/jebakan",
-        "NI (BNI Sekuritas) dominasi beli 7d/30d — broker lokal MELAWAN arus 5 broker asing tier-1, sinyal mixed tidak bersih",
-        "NO_SCHEDULED_CATALYST — tidak ada katalis yang menjelaskan kenapa bandar asing masih mau hold",
-        "Market regime NEUTRAL tapi distribusi multilayer tier-1 → naikkan bar APPROVE, kondisi ini tidak memenuhi"
+        "SQ (BCA Sekuritas) net sell -211.6jt hari ini — broker tier-1 distribusi 79.600 lot dengan sell_avg 2812 >> close 2780, indikasi jual di atas harga = distribusi terselubung",
+        "YU (CGS International) net sell -167.7jt hari ini — JUAL NOL beli, 60.500 lot murni jual; tier-1 asing keluar bersih",
+        "BID_WALL_TRAP aktif: b/o L1 = 55.25 TAPI harga turun -1.42%; kedalaman buku depth_ratio 0.74 (offer > bid) → bid tebal L1 adalah umpan, bukan support nyata",
+        "Tape NEUTRAL (buy_sell_ratio 1.07) dengan POC di 2770 dan close 2780 — close HAMPIR di POC, distribusi terkonfirmasi di 2770 (-45.800 net) level volume terbesar",
+        "Market regime BEARISH (LQ45 ret_20d -3.07%): bar APPROVE dinaikkan drastis, sinyal mixed = otomatis REJECT",
+        "XL (Stockbit/retail) net sell -145.7jt hari ini — retail aggregator di sisi jual, TAPI berlawanan dengan akumulasi; bukan konfirmasi bersih",
+        "NO_SCHEDULED_CATALYST: tidak ada katalis terjadwal yang justifikasi akumulasi",
+        "Insider signal NEUTRAL (120d) — tidak ada konfirmasi siapa di balik akumulasi DH/AK",
+        "Float TIGHT 14.86% (Lo Kheng Hong 5.8% blok publik) — float kecil amplifikasi downside kalau bandar keluar"
       ],
+      "reason": "SQ (BCA Sek) + YU (CGS) distribusi tier-1 hari ini berlawanan dengan akumulasi DH/AK/CC; sinyal mixed + harga turun -1.4% + BID_WALL_TRAP = no edge.",
       "verdict": "REJECT",
-      "ticker": "ITMG",
-      "reason": "Distribusi masif tier-1 asing (AK/ZP/BK/YU/BB) net sell miliaran di 1d/7d/30d, close di bawah POC (24925 vs POC 25000), dan depth offer 2628 vs bid 270 (rasio 0.10) — bandar asing buang barang.",
       "confidence": 82,
-      "timestamp": "2026-12-14T18:05:28.833355",
-      "key_strength": "RX (Macquarie) net buy murni +5.8B hari ini (jual = 0) + NI (BNI Sek) akumulasi konsisten 7d/30d — ada pihak yang beli, tapi jumlahnya kalah besar vs distribusi 5 broker tier-1 asing secara agregat."
+      "key_strength": "DH (Sinarmas) + AK (UBS) + CC (Mandiri) konsisten akumulasi 1d & cenderung multi-hari — tier-1 lokal+asing beli bersama; TAPI diimbangi distribusi tier-1 lain sehingga sinyal tidak bersih"
     },
-    "ELSA": {
+    "PGAS": {
+      "ticker": "PGAS",
+      "timestamp": "2026-12-15T18:06:01.087913",
       "risk_flags": [
-        "AK (UBS) net sell -3.55B dalam 1 hari dengan 1.287 freq jual vs 13 freq beli — distribusi tier-1 asing sangat masif, HARD REJECT trigger",
-        "SQ (BCA Sekuritas) net sell -852M dan BK (JP Morgan) net sell -359M dalam 1 hari — multi-broker tier-1 distribusi bersamaan",
-        "Tape BEARISH: buy_sell_ratio 0.41, net vol -4.6M, distribusi terbesar di 590 (POC) = breakdown konfirmasi",
-        "Close = 590 tepat di POC distribusi terbesar (5.87M lot), artinya bandar buang barang di harga ini",
-        "Harga turun -3.28% hari ini meski depth bid > offer (70k vs 48k) — depth bid kemungkinan umpan; tape membuktikan bias jual",
-        "RUPS 30 hari lagi belum cukup katalis saat distribusi institusional sedang berjalan aktif",
-        "BB dan DX beli 1 hari (~Rp2.77B) TIDAK sebanding dengan AK distribusi -3.55B — net institusional tetap negatif besar"
-      ],
-      "verdict": "REJECT",
-      "ticker": "ELSA",
-      "reason": "AK (UBS) net sell -3.55B dalam 1 hari (tier-1 asing distribusi masif), tape BEARISH (buy_sell_ratio 0.41), close = POC distribusi 590, distribusi menumpuk di harga bawah — sinyal distribusi institusional terkonfirmasi.",
-      "confidence": 88,
-      "timestamp": "2026-12-14T18:05:49.781406",
-      "key_strength": "BB (Verdhana) net buy +1.53B dan DX (Bahana) net buy +1.23B dalam 1 hari — ada absorpsi lokal, namun jauh tertutup distribusi AK tier-1 asing"
-    },
-    "MYOR": {
-      "risk_flags": [
-        "CC (Mandiri Sekuritas) net sell -1.225B dalam 1d — tier-1 distribusi BESAR, low-freq pattern (302 sell vs 127 buy freq)",
-        "AK (UBS) net sell -995M dalam 1d — tier-1 asing distribusi, high-freq jual (966 sell freq) = distribusi aktif bukan crossing",
-        "LG (Trimegah) net sell -370M dengan anomali freq: 167 buy_freq tapi sell vol jauh lebih besar (net_freq +152 tapi net_value negatif) — crossing / distribusi tersembunyi",
-        "Tape BEARISH: buy_sell_ratio 0.85, net_vol -309.700, distribusi menumpuk di harga bawah (1515-1525) dekat close 1530",
-        "Close TEPAT di POC 1530 + tape net sell = distribusi di harga dominan, bukan markup",
-        "Depth order book sangat timpang: depth_bid 4.571 lot vs depth_offer 41.640 lot (rasio 0.11) — supply wall sangat tebal ke atas",
-        "SQ (BCA Sekuritas) net sell -273M, 1d — broker institusi lokal ikut distribusi",
-        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal yang bisa justifikasi akumulasi",
-        "Float TIGHT 15.67% + distribusi institusi tier-1 = HARD TRAP: bandar keluar duluan, ritel nyangkut"
-      ],
-      "verdict": "REJECT",
-      "ticker": "MYOR",
-      "reason": "CC (-1.23B) + AK (-995M) tier-1 distribusi besar 1d, tape BEARISH (ratio 0.85), depth offer 9x bid — tanda distribusi institusi terkoordinasi.",
-      "confidence": 87,
-      "timestamp": "2026-12-14T18:06:12.363919",
-      "key_strength": "RX (Macquarie) net buy +2.02B dalam 1d tanpa jual selembar pun (sell=0, 609 freq) — satu-satunya sinyal positif tier-1 asing. Namun berlawanan langsung dengan CC+AK distribusi -2.22B, sinyal MIXED dan aturan sinyal mixed = REJECT."
-    },
-    "DSNG": {
-      "risk_flags": [
-        "AK (UBS) net sell -55M hari ini, jual NOL beli — HARD REJECT: distribusi tier-1",
-        "YU (CGS International) net sell -103M hari ini — tier-1 distribusi",
-        "DX (Bahana) net sell -78M hari ini, beli NOL — tier-1 distribusi murni",
-        "BEARISH_TAPE: buy_sell_ratio 0.56, distribusi terbesar di harga bawah (1310: -68500, 1305: -32800) = breakdown setup",
-        "Volume anemia: vol_ratio 0.33x avg — tidak ada urgency/konfirmasi akumulasi",
-        "POC di 1310 (bawah close 1325): mayoritas volume terjadi saat harga lebih rendah — supply zone kuat",
-        "NO_SCHEDULED_CATALYST: tidak ada cerita jangka pendek yang bisa mendorong markup"
-      ],
-      "verdict": "REJECT",
-      "ticker": "DSNG",
-      "reason": "Tape bearish (0.56 ratio) + distribusi tier-1 hari ini: AK -55M, YU -103M, DX -78M, CC -32M berlawanan akumulasi KZ 7d — sinyal mixed, NO EDGE.",
-      "confidence": 78,
-      "timestamp": "2026-12-14T18:06:44.383670",
-      "key_strength": "KZ (CLSA) tier-1 asing net +958M 7d dengan jual NOL — hidden accumulation berjalan; AG (Kiwoom) net +114M hari ini jual NOL; ZP (Maybank) net +320M 1d. Kalau hari besok distribusi tier-1 berhenti dan tape berbalik bullish, setup ini layak di-revisit."
-    },
-    "CMRY": {
-      "risk_flags": [
-        "BEARISH_TAPE: buy_sell_ratio 0.54, distribusi menumpuk di 4390-4370 (bawah close)",
-        "BK (JP Morgan) net sell -1.65B/1d — HARD REJECT tier-1 asing distribusi >Rp1B",
-        "YU (CGS) net sell -2.39B/1d, freq 868 jual vs 2 beli — distribusi masif",
-        "NI (BNI Sekuritas) net sell -4.65B/1d — seller terbesar hari ini lokal tier-1",
-        "Sinyal mixed: RX+AK beli vs BK+YU+NI jual = net institusi cenderung negatif",
+        "BEARISH_TAPE: buy_sell_ratio 0.73, net vol -3.8jt lot, distribusi terbesar di 1560/1555/1545 (level bawah dekat close)",
+        "KZ (CLSA) net sell -2.08B/1d, buy_vol NOL — tier-1 asing distribusi murni, low-freq high-value SELL (236 freq jual besar)",
+        "SQ (BCA Sekuritas) net sell -1.95B/1d — institusi lokal tier-1 distribusi",
+        "BB (Verdhana) net sell -1.90B/1d, buy hampir nol (freq 2) — low-freq high-value SELL institusi",
+        "XL (Stockbit/retail) net sell -1.89B/1d — retail panic/distribusi searah dengan institusi = semua jual",
+        "Bid/offer L1 sangat tipis: 0.24, depth_bid 41715 vs depth_offer 45112 — supply lebih berat meski depth lebih seimbang",
+        "Market regime BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi, sinyal mixed tidak memenuhi",
+        "POC di 1560, close di 1570 (tipis di atas POC) tapi tape net sell — risiko reversal ke bawah POC",
         "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal untuk justifikasi akumulasi",
-        "suspect_backfill Bambang Sutantio 0->6.3% = artefak data, bukan katalis real",
-        "Float TIGHT 19.28% amplifies downside jika distribusi berlanjut"
+        "SINYAL MIXED: AK/ZP/RX akumulasi +8.18B/+3.98B/+2.96B TAPI berlawanan langsung dengan distribusi KZ/SQ/BB/XL — no edge"
       ],
+      "reason": "Tape BEARISH (buy/sell ratio 0.73), distribusi menumpuk di bawah close, KZ+SQ+BB net sell tier-1/institusi berlawanan dengan akumulasi AK/ZP/RX — sinyal mixed + market BEARISH, NO EDGE.",
       "verdict": "REJECT",
-      "ticker": "CMRY",
-      "reason": "Tape BEARISH (buy_sell_ratio 0.54) + BK (JP Morgan) -1.65B & YU (CGS) -2.39B net sell hari ini — distribusi tier-1 berlawanan RX/AK = sinyal mixed, NO EDGE.",
-      "confidence": 78,
-      "timestamp": "2026-12-14T18:07:16.610755",
-      "key_strength": "RX (Macquarie) net buy +1.73B dengan jual NOL (16 freq) = akumulasi satu arah tier-1 asing murni; AK (UBS) +1.29B; CC (Mandiri) +1.66B — tapi tidak cukup dominan melawan distribusi tier-1 lain"
+      "confidence": 82,
+      "key_strength": "AK (UBS) net buy +8.18B/1d + ZP (Maybank) +3.98B + RX (Macquarie) +2.96B + BK (JP Morgan) +1.32B — konsolidasi 4 broker asing tier-1 di sisi beli adalah sinyal positif struktural, tapi TIDAK cukup untuk override distribusi berlawanan + tape bearish + market bearish."
     },
-    "PGUN": {
+    "DKFT": {
+      "ticker": "DKFT",
+      "timestamp": "2026-12-15T18:06:40.662369",
       "risk_flags": [
-        "CC (Mandiri Sekuritas) tier-1 net sell -154.6M/1d — HARD REJECT trigger distribusi institusi besar",
-        "BEARISH_TAPE: buy_sell_ratio 0.25, net_vol -42.000, distribusi 22.100 lot di 8500 (POC), close di 8250 BAWAH POC = breakdown konfirmasi",
-        "Harga turun -2.94% hari ini dengan bid/offer L1 sangat tipis (0.196), depth 0.52 — sisi offer jauh dominan",
-        "Retail aggregator XL (Stockbit) net sell -20.6M + XC (Ajaib) net sell -17.5M + YP net sell -9.45M — ritel juga keluar bukan panic-buy",
-        "PD (Indo Premier) top buyer 1d sebesar +167M TAPI PD adalah retail aggregator (90% retail via IPOT) — bukan smart money, bisa FOMO retail masuk saat distribusi",
-        "BEARISH_INSIDER: PT Baramega Citra Mulia Persada holder 15.69% keluar (exit_5pct) — pemegang blok besar melepas posisi",
-        "Float ULTRA_TIGHT 7.62% — bandar keluar duluan, ritel nyangkut, risiko ARB turun sangat tinggi",
-        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal yang bisa justify akumulasi",
-        "Suspect backfill data Baramega: 0% → 15.69% tanpa jejak akuisisi = ketidakpastian data kepemilikan"
+        "AK (UBS) net sell -1.88B/1d, 160 freq jual — distribusi tier-1 asing masif hari ini",
+        "SQ (BCA Sekuritas) net sell -1.06B/1d — institusi tier-1 lokal distribusi besar",
+        "FZ (Waterfront) net sell -1.015B/1d, beli NOL — obscure broker jual satu arah, kemungkinan proxy distribusi",
+        "CC (Mandiri) net sell -938M/1d — tier-1 lokal distribusi serentak",
+        "BK (JP Morgan) net sell -295M/1d — asing tier-1 ikut distribusi",
+        "BID_WALL_TRAP terkonfirmasi: b/o L1 11.73 TAPI harga -2.07% — bid tebal adalah umpan, JANGAN dikreditkan",
+        "TAPE BEARISH ekstrem: buy_sell_ratio 0.17, net_vol -6.8M lot; distribusi terkonsentrasi di 725 (POC) & 710 (close)",
+        "Close 710 di BAWAH POC 725 + net sell masif = breakdown distribusi, bukan absorpsi",
+        "MARKET REGIME BEARISH (LQ45 ret_20d -3.07%) — bar APPROVE sangat tinggi, sinyal ini jauh dari cukup",
+        "5 broker tier-1 distribusi SERENTAK dalam 1 hari = coordinated exit, bukan noise"
       ],
+      "reason": "Distribusi masif tier-1: AK -1.88B, SQ -1.06B, FZ -1.01B, CC -938M, BK -295M hari ini; tape BEARISH ratio 0.17; close di bawah POC 725; bid tebal 11.73 tapi harga -2.07% = UMPAN terkonfirmasi.",
       "verdict": "REJECT",
-      "ticker": "PGUN",
-      "reason": "CC (Mandiri Sekuritas) tier-1 net sell -154M dalam 1 hari, tape BEARISH (buy/sell ratio 0.25), distribusi menumpuk di bawah close, harga turun -2.94% — sinyal distribusi institusional terkonfirmasi.",
-      "confidence": 88,
-      "timestamp": "2026-12-14T18:07:41.189267",
-      "key_strength": "LG aktif beli 7d (perlu data lengkap untuk konfirmasi), tapi tidak cukup mengimbangi distribusi CC tier-1 dan tape yang sangat bearish hari ini."
+      "confidence": 92,
+      "key_strength": "Insider buy PT Jinsheng Mining (PENGENDALI +1.95% → 65.74%, 7 Okt 2026) = konfirmasi struktural positif TAPI data LAGGED dan berlawanan total dengan tape hari ini; ZP (Maybank) net buy +4.51B/1d satu-satunya penopang — tidak cukup lawan distribusi 5 tier-1 sekaligus."
     },
-    "PWON": {
+    "ISAT": {
+      "ticker": "ISAT",
+      "timestamp": "2026-12-15T18:07:08.712385",
       "risk_flags": [
-        "AK (UBS) net sell -1.78B hari ini, 613 freq jual vs 9 beli — distribusi institusi tier-1 asing besar",
-        "BK (JP Morgan) net sell -670M hampir tanpa beli — distribusi tier-1 asing kedua di hari sama",
-        "Net foreign 1d negatif: AK+BK distribusi total -2.45B vs KZ masuk +1.45B — foreign net SELL",
-        "Close 308 di bawah POC 310 — kenaikan hari ini tidak mampu bertahan di level volume terbesar",
-        "Tape distribusi di harga 310 (net -637k) dan 306 (net -474k) — tekanan jual di level bawah",
-        "IF (Samuel) jual 1 juta lembar tanpa beli sama sekali — distribusi broker obscure terselubung",
-        "EP (MNC) net sell -277M dengan low freq beli vs jual besar — pola institusi distribusi"
+        "AK (UBS) tier-1 net sell -3.1B dalam 1d — HARD REJECT trigger; distribusi institusi asing besar",
+        "BB (Verdhana) net sell -1.6B, freq jual 297 vs beli 2 = low-freq high-value SELL institusi = distribusi terselubung",
+        "BQ (Korea Investment) net sell -1.3B, buy_avg 1410 vs sell_avg 1435 = jual di harga lebih tinggi = distribusi markup",
+        "AI (UOB Kay Hian) net sell -1.2B = broker asing tier-2 ikut distribusi",
+        "BID_WALL_TRAP: b/o L1 5.79 tapi harga -1.4% hari ini; depth 10 level justru terbalik (depth_ratio 0.608 = offer lebih tebal dari bid dalam)",
+        "MARKET REGIME BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi, distribusi tier-1 = tidak memenuhi",
+        "PD (Indo Premier) net buy +2.6B = retail aggregator di sisi BELI, bukan smart money konfirmasi",
+        "Tape distribusi di harga bawah (1390-1410 level = -1.43M net), akumulasi di 1415-1440 partial tapi close tepat di POC 1415 tanpa momentum",
+        "NO_SCHEDULED_CATALYST = tidak ada katalis terjadwal yang justifikasi akumulasi",
+        "XC (Ajaib) net sell -1.1B = retail panic sell ikut turun"
       ],
+      "reason": "AK (UBS) net sell -3.1B + BB net sell -1.6B hari ini = distribusi tier-1 dominan; bid tebal (5.79) tapi harga turun -1.4% = BID_WALL_TRAP terkonfirmasi.",
       "verdict": "REJECT",
-      "ticker": "PWON",
-      "reason": "AK (UBS) net sell -1.78B + BK (JPMorgan) -670M distribusi tier-1 asing berlawanan KZ +1.45B — mixed signal, NO EDGE.",
-      "confidence": 78,
-      "timestamp": "2026-12-14T18:08:18.759924",
-      "key_strength": "KZ (CLSA) tier-1 asing net buy +1.45B dengan JUAL NOL, konsisten juga di top buy 7d — quiet accumulator valid, tapi kalah besar vs distribusi AK+BK"
+      "confidence": 82,
+      "key_strength": "Insider buy 2 direksi (Vikram Sinha +0.011%, Irsyad Sahroni +0.002%) per Nov 2026 = sinyal struktural positif jangka panjang; float TIGHT 16.33% = potensi markup kalau bandar masuk; tape buy_sell_ratio 1.12 (mendekati netral); ZP (Maybank) net buy +4.6B hari ini cukup besar TAPI diimbangi distribusi tier-1 AK+BB+BQ+AI = sinyal mixed/netted out"
     },
-    "CBDK": {
+    "BNGA": {
+      "ticker": "BNGA",
+      "timestamp": "2026-12-15T18:07:31.412527",
       "risk_flags": [
-        "CC (Mandiri Sekuritas) net sell -234M dalam 1d — broker tier-1 lokal distribusi berlawanan arah, perlu monitor apakah berlanjut 7d/30d",
-        "SQ (BCA Sekuritas) net sell -230M dalam 1d — volume besar, frekuensi rendah (freq -3) = low-freq high-value SELL, kemungkinan distribusi institusi blok besar",
-        "XL (Stockbit/retail) net sell -98M 1d — retail keluar, biasanya sinyal positif TAPI gabungan CC+SQ distribusi cukup besar perlu dikompensasi akumulasi KI",
-        "Bid/offer L1 sangat tipis (0.0025) — CATATAN SAJA, kedalaman buku depth_ratio 2.67 (bid dominan) berlawanan dengan L1, percayai kedalaman",
-        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal, tesis bergantung murni pada tape dan broker flow",
-        "Float TIGHT 12.73% — exit-risk tinggi, jual besar bisa jatuhin harga sendiri; ukuran posisi kecil wajib"
+        "AK (UBS) tier-1 net sell -1.46B dalam 1d — HARD REJECT trigger",
+        "ZP (Maybank) tier-1 net sell -1.92B dalam 1d — distribusi institusi besar",
+        "BEARISH_TAPE: buy_sell_ratio 0.54, distribusi menumpuk di 1560-1570 dekat close",
+        "Close 1555 di BAWAH POC 1570 + net vol -1.11M = breakdown sinyal jelas",
+        "BID_WALL_TRAP: b/o L1 47.29 TAPI harga turun -2.5% = bid umpan/jebakan (konfirmasi tape)",
+        "Market regime BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi",
+        "Post-ex dividend (-6 hari) = distorsi cum-date sudah lewat, tidak ada katalis ke depan",
+        "YP (Mirae/retail) top buyer 1d = retail-driven buying, bukan smart money"
       ],
-      "verdict": "APPROVE",
-      "ticker": "CBDK",
-      "reason": "KI (Ciptadana) dominan akumulasi satu arah 1d/7d/30d + AK (UBS) + BK (JPM) net buy tier-1 asing, tape BULLISH ratio 2.55x, close di atas POC, float TIGHT 12.73% — struktur akumulasi solid tier-1.",
-      "confidence": 78,
-      "timestamp": "2026-12-14T18:08:55.697292",
-      "key_strength": "KI (Ciptadana Sekuritas) akumulasi dominan satu arah: 1d net +560M (jual hampir nol, 100 lot), konsisten di top buyer 7d/30d — pola quiet accumulator khas smart money. AK (UBS) + BK (JP Morgan) + FS (Yuanta) semua net buy tier-1 asing dalam 1d. Tape BULLISH_TAPE ratio 2.55 dengan akumulasi terbesar di POC 2240 dan close 2260 (di atas POC). Kedalaman buku depth_ratio 2.67 menunjukkan bid jauh lebih tebal dari offer di 10 level — konfirmasi minat beli nyata."
-    },
-    "BUMI": {
-      "risk_flags": [
-        "BID_WALL_TRAP: bid/offer 1.80 TAPI harga turun -2.9% — bid tebal adalah umpan, bukan support nyata",
-        "BEARISH_TAPE ekstrem: buy_sell_ratio 0.49, net_vol -358 juta lembar — jual hampir 2x beli",
-        "Distribusi masif di harga bawah: 137 (-158M), 136 (-149M), 138 (-107M) — dekat close 135, pola breakdown",
-        "POC di 137 tapi close di 135 (di bawah POC) = distribusi breakdown terkonfirmasi tape",
-        "LG (Trimegah) net sell -9.7B/1d, PD (Indo Premier) net sell -8.9B/1d — distribusi institusi lokal + retail aggregator",
-        "XL (Stockbit/retail) net sell -4.98B, YP (Mirae/retail) net sell -3.93B — retail panic sell atau distribusi via crowd",
-        "Vol ratio 0.46 (di bawah rata-rata 20h) = volume lemah, tidak ada buying conviction",
-        "Akumulasi di harga bawah (135: +87M) belum cukup mengimbangi distribusi di 137-138 yang jauh lebih besar",
-        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal yang justifikasi entry melawan tape bearish ini",
-        "Insider/stakeholder NEUTRAL (nol aktivitas) — tidak ada konfirmasi siapa bandarnya"
-      ],
+      "reason": "ZP (Maybank) net sell -1.92B + AK (UBS) net sell -1.46B hari ini = distribusi tier-1 besar; tape bearish (buy_sell_ratio 0.54), close di bawah POC, harga -2.5% dengan bid tebal = jebakan.",
       "verdict": "REJECT",
-      "ticker": "BUMI",
-      "reason": "Tape BEARISH (buy/sell ratio 0.49), distribusi masif di harga bawah dekat close, BID_WALL_TRAP aktif (harga -2.9% padahal bid tebal), retail aggregator (XL/PD/YP) semua net sell = distribusi terkonfirmasi.",
-      "confidence": 88,
-      "timestamp": "2026-12-14T18:10:00.465287",
-      "key_strength": "ZP (Maybank) net buy +10.2B, CC (Mandiri) +5.7B, NI (BNI Sek) +4.3B/1d — ada institusi tier-1 lokal yang beli, tapi TIDAK cukup melawan derasnya distribusi LG+PD+XL+YP secara agregat."
-    },
-    "BRPT": {
-      "risk_flags": [
-        "BEARISH_TAPE: buy/sell ratio 0.72, net vol -70.7jt lot, distribusi menumpuk di 590 & 630 (dekat close POC=630)",
-        "ZP (Maybank) net sell -8.8B/1d — broker tier-1 distribusi signifikan",
-        "YU (CGS International) net sell -4.6B/1d, low-freq net jual = institusi buang",
-        "XL (Stockbit) net sell -6.1B + XC (Ajaib) net sell -6.1B — retail aggregator dua-duanya di sisi jual = panic/distribusi ritel",
-        "AZ (Sucor) net_freq NEGATIF (-16) meski net_value positif +8.7B = crossing pattern, net beli dalam sedikit transaksi besar, tanda distribusi terselubung",
-        "Close tepat di POC 630 + distribusi 23.7B di level 630 = overhead supply berat di harga sekarang",
-        "DBS Vickers Singapore keluar 5.37% (transfer ke broker lain, Sept 2026) — holder asing besar reposisi, sinyal struktural negatif",
-        "NO_SCHEDULED_CATALYST: tidak ada katalis terjadwal untuk dukung kenaikan lanjutan",
-        "Akumulasi CC/BK/AK tier-1 memang positif, NAMUN berlawanan dengan distribusi ZP/YU/XL/XC yang signifikan = sinyal mixed = no edge"
-      ],
-      "verdict": "REJECT",
-      "ticker": "BRPT",
-      "reason": "Tape BEARISH (buy/sell ratio 0.72), distribusi dominan di harga bawah dekat close (590/630), tier-1 YU net sell -4.6B + ZP -8.8B, retail XL/XC di sisi jual besar, sinyal mixed institusi vs distribusi = no edge.",
-      "confidence": 78,
-      "timestamp": "2026-12-14T18:10:24.021800",
-      "key_strength": "CC (Mandiri) +22.6B, BK (JP Morgan) +12.4B, AK (UBS) +11.8B net buy 1d — tiga institusi tier-1 besar beli bersamaan; harga naik +4.1% dengan volume mendekati avg"
-    },
-    "ADRO": {
-      "risk_flags": [
-        "AK (UBS) net sell -15.4B/1d, freq jual 4151 — distribusi institusi tier-1 masif",
-        "BK (JP Morgan) net sell -10.7B/1d, freq jual 3103 — distribusi tier-1 berlawanan arah akumulasi sebelumnya",
-        "BB (Verdhana) net sell -5.2B/1d, ZP (Maybank) net sell -3.9B/1d — distribusi tier-1 multi-broker serempak",
-        "BEARISH_TAPE: buy/sell ratio 0.52, net vol -12.3jt lembar — jual dominan nyata",
-        "Distribusi menumpuk di 2310 (-8.8B), 2350 (-2.8B), 2300 (-2.8B) — close TEPAT di POC area distribusi",
-        "L1 bid/offer 0.42 (tipis) — NAMUN kedalaman 10 level depth_ratio 2.07 berlawanan; percayai tape (net sell masif) bukan kedalaman",
-        "Post-ex dividend (cum 2026-12-08, -6 hari) — potensi tekanan jual ex-dividen lanjutan",
-        "Insider 'sell' ADARO STRATEGIC INVESTMENTS -48.77% (penyederhanaan struktur) — meski mekanis, perubahan struktur kepemilikan besar menambah ketidakpastian jangka pendek",
-        "Sinyal MIXED: DX+CC+RX akumulasi 1d TAPI didominasi distribusi AK+BK+BB+ZP yang jauh lebih besar — no edge",
-        "💰 DIVIDEND GUARD: 5d setelah ex-date (DPS USD 0.01215) — broker-flow rawan unwinding dividend hunter, sinyal akumulasi/distribusi bisa palsu"
-      ],
-      "verdict": "REJECT",
-      "ticker": "ADRO",
-      "reason": "Distribusi masif tier-1 hari ini: AK -15.4B, BK -10.7B, BB -5.2B, ZP -3.9B — tape BEARISH (buy/sell ratio 0.52), close di bawah POC 2310, sinyal jual institusi sangat dominan.",
       "confidence": 87,
-      "timestamp": "2026-12-14T18:11:04.108957",
-      "key_strength": "DX (Bahana) net buy +5.8B/1d jual hampir nol (satu arah), RX (Macquarie) net buy +2.6B jual nol — quiet accumulator tier-1 ada; insider restrukturisasi Saratoga/Thohir/Triputra masuk +12-14% (November) = pemilik konsolidasi kepemilikan strategis jangka panjang. Float MODERATE 32.98% cukup likuid."
+      "key_strength": "Float LIQUID 99.98% (transparan, tidak ada lock-up); kedalaman buku 10 level depth_ratio 2.11 lebih rasional dari L1 — tapi tidak cukup melawan distribusi tier-1 berlapis"
+    },
+    "SMGR": {
+      "ticker": "SMGR",
+      "timestamp": "2026-12-15T18:07:56.100408",
+      "risk_flags": [
+        "RX (Macquarie) net sell -1.626B/1d, beli NOL — low-freq high-value pure distribution oleh broker asing tier-1",
+        "BK (JP Morgan) net sell -1.204B/1d — tier-1 asing distribusi, beli hanya 526M vs jual 1.73B",
+        "ZP (Maybank) net sell -1.140B/1d — tier-1 distribusi, freq jual 4x lipat beli",
+        "Tape BEARISH: buy_sell_ratio 0.87, net vol -621.100 lot, distribusi menumpuk di Rp1450 dan Rp1445 (dekat close)",
+        "Harga turun -3.31% hari ini, close Rp1460 tepat di POC = tidak ada markup, tertekan",
+        "L1 bid hanya 3 lot vs offer 1120 lot (ratio 0.003) — tekanan supply ekstrem di L1 meski depth lebih baik; tanda penawaran besar antre di atas",
+        "Market regime BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi, kondisi tidak terpenuhi",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal yang bisa mendukung tesis beli",
+        "XL (Stockbit/retail) net sell -579M — retail ikut distribusi, bukan absorpsi"
+      ],
+      "reason": "Distribusi tier-1 dominan: RX jual nol beli -1,6B, BK net sell -1,2B, ZP net sell -1,1B — 3 broker asing tier-1 kompak distribusi; tape BEARISH (ratio 0.87), close di bawah distribusi Rp1450; market BEARISH.",
+      "verdict": "REJECT",
+      "confidence": 82,
+      "key_strength": "KZ (CLSA) net buy +3.792B/1d dengan 417 freq dan JUAL NOL — satu-satunya akumulasi tier-1 asing yang signifikan dan bersih; depth ratio 5.07 (bid > offer di buku dalam) memberi sedikit support struktural"
+    },
+    "SSIA": {
+      "ticker": "SSIA",
+      "timestamp": "2026-12-15T18:08:21.215066",
+      "risk_flags": [
+        "BEARISH TAPE: buy_sell_ratio 0.42, distribusi terbesar di 1050 (-780K lot) tepat di POC, close 1055 hanya tipis di atas POC",
+        "BK (JP Morgan) net sell -205M/1d dengan freq jual 83 vs beli 3 — low-freq high-value SELL institusi tier-1, sinyal distribusi kuat",
+        "CC (Mandiri) net sell -153M/1d, freq jual 94 vs beli 33 — broker tier-1 distribusi",
+        "Retail XL+YP net sell besar (-489M + -343M) = panik/distribusi retail, volume bukan akumulasi",
+        "Market regime BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi, distribusi tier-1 tidak terkompensasi",
+        "vol_ratio 0.48 (di bawah rata-rata) + harga turun -1.86% = no momentum, bukan akumulasi",
+        "big_public_blocks 48.69% di 5 tangan (HP AM 13.88%, Dwimuria 10.24%, Arman 8.52%, GSI/Intrepid 8.2%, DDBS 7.85%) — risiko dump blok besar",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal, akumulasi harus justified tapi tape justru distribusi"
+      ],
+      "reason": "Tape BEARISH (buy_sell_ratio 0.42), BK JP Morgan net sell -205M/1d, CC Mandiri net sell -153M/1d — distribusi tier-1 dominan, sinyal mixed tidak ada edge.",
+      "verdict": "REJECT",
+      "confidence": 87,
+      "key_strength": "BB (Verdhana) net buy +591M/1d jual NOL, OD (BRI Danareksa) +508M/1d — dua broker lokal aktif akumulasi; depth bid 44703 vs offer 3647 (rasio 12.26x) dari buku dalam menunjukkan support struktural di bawah"
+    },
+    "ITMG": {
+      "ticker": "ITMG",
+      "timestamp": "2026-12-15T18:08:38.800144",
+      "risk_flags": [
+        "CC (Mandiri Sekuritas) net sell -5.45B/1d — broker tier-1 distribusi besar, freq 177 sell vs 27 buy",
+        "KZ (CLSA) net sell -2.58B/1d — broker asing tier-1, ZERO beli, 277 freq jual murni",
+        "YU (CGS International) net sell -1.96B/1d — ZERO beli, 62 freq jual murni",
+        "XL (Stockbit) net sell -1.83B/1d — retail aggregator jual dominan",
+        "YP (Mirae) net sell -1.62B/1d — retail aggregator jual dominan",
+        "Depth ratio 0.136 (382 lot bid vs 2807 lot offer kedalaman 10 level) — penawaran jauh lebih tebal dari permintaan di buku dalam",
+        "Akumulasi NI terkonsentrasi satu broker (+18.7B/1d) tanpa dukungan broker tier-1 lain — risiko single-actor",
+        "MARKET REGIME BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi, distribusi tier-1 cukup untuk REJECT",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal yang bisa justifikasi akumulasi"
+      ],
+      "reason": "Distribusi tier-1 dominan 1d: CC -5.4B, KZ -2.6B, YU -2.0B net sell searah — akumulasi NI terkonsentrasi satu broker, berlawanan dengan 3 institusi tier-1 yang keluar.",
+      "verdict": "REJECT",
+      "confidence": 82,
+      "key_strength": "Tape BULLISH kuat (buy_sell_ratio 7.43, net_vol +1.12M, POC 25000 = close) dan NI (BNI Sekuritas) akumulasi dominan +73.7B/7d — namun berlawanan dengan distribusi 3 tier-1 asing/institusi di 1d"
+    },
+    "KLBF": {
+      "ticker": "KLBF",
+      "timestamp": "2026-12-15T18:09:02.931276",
+      "risk_flags": [
+        "BID_WALL_TRAP: b/o L1 6.59 TAPI harga -4.4% hari ini — bid umpan/jebakan, kedalaman book 0.80 (offer lebih tebal dari bid di 10 level)",
+        "KZ (CLSA) tier-1 asing net sell -4.72B/1d dengan ZERO beli (450 freq jual) — distribusi institusi bersih, bukan two-way trade",
+        "AG (Kiwoom) net sell -3.16B/1d, YU (CGS) net sell -2.16B/1d — multiple institusi tier-1 buang serentak",
+        "XL (Stockbit/retail) net sell -2.91B/1d — panic retail IKUT jual, bukan distribusi ke ritel (unusual bearish)",
+        "YP (Mirae/retail) net sell -1.65B/1d — konfirmasi distribusi meluas ke retail aggregator",
+        "MARKET REGIME BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi, distribusi tier-1 = auto reject",
+        "Tape distribusi di harga 770 (-1.95M net vol) dekat close 765 — close AT POC 765 tapi distribusi di atasnya",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal yang bisa justifikasi akumulasi",
+        "SINYAL MIXED: AK beli +8.5B vs KZ/AG/YU/XL/YP total distribusi >14B — net negatif"
+      ],
+      "reason": "KZ (CLSA) net sell -4.72B/1d + AG -3.16B + YU -2.16B = distribusi tier-1 masif; AK beli +8.5B tapi dilawan distribusi institusi besar; harga -4.4% dengan bid-wall trap.",
+      "verdict": "REJECT",
+      "confidence": 87,
+      "key_strength": "AK (UBS) net buy +8.5B/1d dengan 898 freq beli vs 313 jual — satu-satunya sinyal positif, namun TIDAK cukup melawan distribusi multi-institusi tier-1 senilai >14B"
+    },
+    "ACES": {
+      "ticker": "ACES",
+      "timestamp": "2026-12-15T18:09:26.363305",
+      "risk_flags": [
+        "YU (CGS International, tier-1) net sell -1.32B hari ini — low-freq (1033 jual vs 6 beli) = distribusi institusi terstruktur",
+        "DH (Sinarmas) net sell -661M/1d dengan freq jual dominan (57 vs 8) — broker besar distribusi",
+        "Depth ratio 0.266 (93k bid vs 352k offer di 10 level) — penawaran jauh lebih berat dari permintaan di kedalaman buku",
+        "DR (RHB) net_freq +3131 tapi net_value -640M — anomali: banyak transaksi beli kecil-kecil tapi net value negatif, indikasi distribusi terselubung via banyak lot kecil",
+        "YP (Mirae/retail) net sell -612M + XL (Stockbit/retail) net sell -905M — retail keluar, bisa distribusi atau panic",
+        "Market regime BEARISH (LQ45 ret_20d -3.07%) — bar APPROVE sangat tinggi",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal yang bisa justify akumulasi",
+        "Offer side jauh lebih besar: total_offer 12534 vs total_bid 6038 (L1 ratio 0.48), dikonfirmasi kedalaman 0.27"
+      ],
+      "reason": "Tape bullish (BSR 1.28) dan CC+DX+RX akumulasi kuat hari ini, TAPI YU (tier-1) net sell -1.32B/1d + DH net sell -661M/1d + distribusi 7d/30d berlawanan menciptakan mixed signal. Market BEARISH memperketat bar APPROVE.",
+      "verdict": "NEUTRAL",
+      "confidence": 68,
+      "key_strength": "CC (Mandiri Sekuritas, tier-1) net buy +3.69B/1d (945 buy vs 749 sell, beli dominan) — akumulasi terbesar hari ini. DX (Bahana) net buy +1.32B dengan JUAL NOL (215 freq beli, 0 jual) = satu arah murni. RX (Macquarie, tier-1 asing) net buy +409M dengan jual NOL (19 freq) = quiet accumulation institusi asing. Tape BULLISH (BSR 1.28), close tepat di POC 372, akumulasi terbesar di 372 (net +7.29M lot) = support terkonfirmasi tape."
+    },
+    "INDF": {
+      "ticker": "INDF",
+      "timestamp": "2026-12-15T18:09:57.230082",
+      "risk_flags": [
+        "BID_WALL_TRAP: b/o L1 129.42 TAPI depth ratio 0.31 (offer 13441 lot vs bid 4138 lot di 10 level) — bid tipis di kedalaman, L1 menyesatkan, harga turun -2.65% konfirmasi jebakan",
+        "CC (Mandiri Sekuritas) net sell -3.34B hari ini — tier-1 lokal distribusi agresif (365 freq jual vs 58 beli)",
+        "BQ (Korea Investment) net sell -3.78B hari ini — tier-1 asing distribusi, sell avg 7439 > close 7350 = jual sebelum turun",
+        "YU (CGS International) net sell -2.19B hari ini — tier-1 asing kedua distribusi bersamaan",
+        "DR (RHB Sekuritas) net sell -1.59B hari ini — tiga broker asing tier-1 kompak di sisi jual = distribusi institusional terkoordinasi",
+        "IF (Samuel Sekuritas) net sell -1.41B, freq jual 14 (low-freq high-value) = pola institusi buang lot besar terselubung",
+        "Tape BULLISH (ratio 1.8) TAPI close 7350 di BAWAH POC 7400 dan BAWAH akumulasi terkuat (7425/7450) — harga gagal hold level, absorpsi belum cukup tahan tekanan jual",
+        "Market regime BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi, distribusi multilateral di bearish market = high-risk entry",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal untuk justifikasi entry melawan trend distribusi",
+        "SH (Artha Sekuritas) net buy +2.98B dengan hanya 2 freq (low-freq high-value BUY) — broker obscure, pola anomali, bisa jadi marking/crossing bukan akumulasi genuine"
+      ],
+      "reason": "CC (Mandiri) + BQ (Korea Inv) + YU (CGS) + DR (RHB) net sell besar hari ini; distribusi tier-1 multilateral melawan akumulasi RX/KZ/AK — sinyal mixed = no edge, market BEARISH, bid tebal L1 adalah UMPAN (depth ratio 0.31 berlawanan).",
+      "verdict": "REJECT",
+      "confidence": 82,
+      "key_strength": "RX (Macquarie) net buy +6.02B/1d + KZ (CLSA) net buy +3.27B/1d (jual NOL) + AK (UBS) net buy +2.86B/1d — tiga broker asing tier-1 akumulasi cukup bersih hari ini; tape bullish ratio 1.8 dengan absorpsi kuat di 7425/7450/7350"
+    },
+    "BBNI": {
+      "ticker": "BBNI",
+      "timestamp": "2026-12-15T18:10:22.456422",
+      "risk_flags": [
+        "RX (Macquarie) net sell -50.7B dalam 1d — tier-1 asing distribusi besar, freq jual 2966 vs beli 28 (rasio 106:1), low-freq high-value SELL",
+        "KZ (CLSA) net sell -40.4B dalam 1d — beli NOL, murni dumping, tier-1 asing",
+        "BB (Verdhana) net sell -31.7B dalam 1d — beli NOL, murni distribusi",
+        "YU (CGS) net sell -20B dalam 1d — tier-1 net sell signifikan",
+        "Tape BEARISH: buy_sell_ratio 0.53, net vol -22 juta lembar, distribusi menumpuk di 3280-3320 dekat close",
+        "Close 3290 DI BAWAH POC 3300 + net sell = breakdown/distribusi terkonfirmasi",
+        "BID_WALL_TRAP: b/o 11.00 tapi harga -2.67% = bid tebal adalah umpan/jebakan sesuai aturan Hengky",
+        "Market regime BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi, sinyal ini jauh dari cukup",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal yang mendukung tesis beli",
+        "Insider signal NEUTRAL (tidak ada insider buy) — tidak ada konfirmasi dari sisi kepemilikan"
+      ],
+      "reason": "Distribusi masif tier-1 asing (RX -50.7B, KZ -40.4B, BB -31.7B, YU -20B) vs akumulasi domestik — asing buang besar, tape bearish 0.53, close di bawah POC, market BEARISH, bid tebal = umpan.",
+      "verdict": "REJECT",
+      "confidence": 88,
+      "key_strength": "CC (Mandiri Sekuritas) net beli +53.3B dan BK (JP Morgan) net beli +20.7B dalam 1d — ada institusi domestik + 1 asing tier-1 yang menyerap, namun KALAH telak vs distribusi asing agregat >140B."
+    },
+    "UNTR": {
+      "ticker": "UNTR",
+      "timestamp": "2026-12-15T18:11:07.083370",
+      "risk_flags": [
+        "CC (Mandiri) net sell -8.56B/1d, freq jual 553 vs beli 274 — distribusi tier-1 signifikan",
+        "ZP (Maybank) net sell -7.28B/1d, freq jual 870 vs beli 70 — distribusi masif tier-1",
+        "TP (OCBC) net sell -6.97B/1d, freq jual 427 vs beli 1 — hampir pure distribution",
+        "AK (UBS) net sell -1.34B/1d — tier-1 asing di sisi jual",
+        "Market regime BEARISH (ret_20d -3.07%) — bar APPROVE sangat tinggi, mayoritas long entry rugi",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal untuk justifikasi akumulasi",
+        "Distribusi tier-1 berlawanan (CC+ZP+TP+AK) ≈ setara nilai akumulasi BB+RX → no edge"
+      ],
+      "reason": "Sinyal mixed: BB+RX beli bersih +25B tapi CC+ZP+TP+AK distribusi tier-1 berlawanan -25B+ di hari sama; market BEARISH; no catalyst.",
+      "verdict": "REJECT",
+      "confidence": 68,
+      "key_strength": "BB (Verdhana) net +15.6B JUAL NOL + RX (Macquarie) net +9.5B JUAL NOL di 1D — akumulasi bersih dua broker institusi; tape BULLISH_TAPE ratio 1.53; depth bid 1354 vs offer 597 (ratio 2.27) mendukung jangka ultra-pendek"
     }
   }
 }
