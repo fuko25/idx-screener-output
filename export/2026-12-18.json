@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-18",
+  "source": "idx-bandarmologi screener (Remora framework)",
+  "generated_at": "2026-12-18T18:12:01.796582",
+  "signal_count": 5,
+  "signals": {
+    "ACES": {
+      "reason": "CC+RX+AK (tier-1 trifecta) net beli +7.87B dalam 1 hari; RX Macquarie JUAL NOL 7.8jt lembar; tape bullish ekstrem ratio 2.64; retail (XL/XC) di sisi jual = distribusi ke bandar, bukan sebaliknya.",
+      "risk_flags": [
+        "YU (CGS tier-1) net sell -912M/1d — satu institusi tier-1 berlawanan arah, meski jauh kalah besar vs buyer",
+        "Depth offer jauh lebih tebal dari bid (depth_ratio 0.47) — ada tekanan supply di atas, bisa hambat laju kenaikan",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal, momentum murni tape/bandar; rentan berbalik tanpa trigger fundamental",
+        "SQ (BCA Sekuritas) net sell -1.56B/1d — broker institusi lokal besar di sisi distribusi",
+        "OD (BRI Danareksa) net sell -911M/1d — broker institusi lokal kedua di sisi distribusi"
+      ],
+      "key_strength": "RX (Macquarie tier-1 asing) net +2.93B dengan JUAL NOL (563 freq) = pembelian satu arah murni; CC (Mandiri) net +4.17B dominan; tape BULLISH_TAPE ratio 2.64 dengan POC tepat di close 376 = absorpsi kuat di harga penutupan; retail aggregator XL+XC di sisi jual = smart money serap dari retail = setup klasik akumulasi tersembunyi",
+      "ticker": "ACES",
+      "confidence": 76,
+      "verdict": "APPROVE",
+      "timestamp": "2026-12-18T18:05:34.006604"
+    },
+    "AALI": {
+      "reason": "Distribusi tier-1 dominan hari ini: RX net sell -741M (jual NOL beli), AK net sell -524M, CC net sell -204M — tiga broker institusi tier-1 kompak jual, sinyal mixed/distribusi berlawanan akumulasi SQ.",
+      "risk_flags": [
+        "RX (Macquarie) net sell -741,7M 1d, jual 78.600 lot TANPA beli satupun — distribusi institusi tier-1 murni, low-freq high-value",
+        "AK (UBS) net sell -524,4M 1d, freq jual 95 vs beli 37 — institusi tier-1 distribusi agresif",
+        "CC (Mandiri Sekuritas) net sell -203,6M 1d — broker tier-1 lokal ikut distribusi",
+        "Depth ratio sangat lemah: depth_bid 1108 lot vs depth_offer 9455 lot (rasio 0.117) — sisi penawaran 8,5x sisi beli di kedalaman buku",
+        "Volume hari ini hanya 28% rata-rata 20 hari (vol_ratio 0.28) — konfirmasi demand rendah, bukan akumulasi aktif",
+        "Close 9425 di BAWAH point_of_control 9475 + distribusi di 9450 (net -27.700) dekat close — bearish tape struktural",
+        "XL (Stockbit/retail) net sell -119M 1d — retail juga ikut jual, bukan cuma distribusi institusi",
+        "No scheduled catalyst — tidak ada katalis terjadwal yang bisa justify akumulasi"
+      ],
+      "key_strength": "SQ (BCA Sekuritas) net buy +1,1B 1d dan konsisten akumulasi 7d/30d sebagai top buyer — quiet accumulator potensial. Tape bullish (buy_sell_ratio 1.54) dengan absorpsi di 9425-9500. ZP (Maybank) beli NOL jual +323M 1d. Namun sinyal ini kalah berat vs distribusi tier-1 berlawanan.",
+      "ticker": "AALI",
+      "confidence": 82,
+      "verdict": "REJECT",
+      "timestamp": "2026-12-18T18:05:58.326108"
+    },
+    "BTPS": {
+      "reason": "BK (JP Morgan) net sell -197M 1d & -1.03B 7d, AK (UBS) net sell -132M 1d & -769M 7d — distribusi tier-1 asing berlawanan langsung dengan akumulasi CC; sinyal mixed = no edge.",
+      "risk_flags": [
+        "BK (JP Morgan) HARD REJECT: net sell -197M/1d, beli NOL — low-freq high-value SELL (96 transaksi jual, 0 beli) = distribusi institusi tier-1 asing murni",
+        "AK (UBS) net sell -132M/1d, -769M/7d — tier-1 asing kedua yang keluar bersamaan dengan BK = distribusi terkoordinasi",
+        "NI (BNI Sekuritas) net sell -304M/1d — broker institusi lokal juga di sisi jual",
+        "Tape BEARISH parsial: distribusi terbesar di 1080 (-253.9K lot) dan 1075 (-90.7K lot), POC di 1080 sementara close di 1085 = close di ATAS POC tapi volume terbesar ada di bawah, sinyal mixed",
+        "XL (Stockbit) net sell -309M/1d + XC (Ajaib) net sell -187M/1d = retail panic sell DAN dimanfaatkan untuk absorpsi, tapi berlawanan dengan distribusi tier-1 asing yang lebih besar",
+        "Depth ratio 0.53 (offer > bid 2x) di 10 level kedalaman buku — penawaran masih menekan",
+        "Vol ratio 0.35x avg 20d = volume jauh di bawah rata-rata, tidak ada konfirmasi breakout",
+        "NO_SCHEDULED_CATALYST — tidak ada katalis terjadwal yang bisa menjelaskan akumulasi CC",
+        "Insider buy MUSTAQIM AKBAR (6.16%) tanggal 2026-10-08 sudah LAGGED >2 bulan, tidak relevan untuk timing hari ini"
+      ],
+      "key_strength": "CC (Mandiri Sekuritas) net buy +800M/1d dengan 181 freq beli vs 31 freq jual — akumulasi tier-1 lokal dominan hari ini; ZP (Maybank) beli +392M/1d dengan jual NOL (satu arah bersih)",
+      "ticker": "BTPS",
+      "confidence": 82,
+      "verdict": "REJECT",
+      "timestamp": "2026-12-18T18:06:19.742343"
+    },
+    "ITMG": {
+      "reason": "AK (UBS) distribusi -16.58B/1d + RX (Macquarie) -1.4B 1 transaksi = multi-tier-1 distribusi berlawanan akumulasi NI/KZ — sinyal mixed, REJECT.",
+      "risk_flags": [
+        "AK (UBS) net sell -16.58B/1d, freq jual 832 vs beli 217 — distribusi institusi tier-1 skala besar, HARD REJECT trigger",
+        "RX (Macquarie) net sell -1.4B, freq=1 (56.400 lot 1 transaksi) — low-freq high-value sell = distribusi blok institusi",
+        "YU (CGS) net sell -1.25B/1d — distribusi tier-1 ketiga searah AK+RX",
+        "Depth ratio 0.29 (382 bid vs 1304 offer di 10 level) — penawaran jual jauh lebih tebal dari permintaan",
+        "Sinyal mixed: NI+KZ+ZP akumulasi BERLAWANAN AK+RX+YU distribusi = NO EDGE, jangan masuk"
+      ],
+      "key_strength": "NI (BNI Sek) net buy +7.24B/1d + KZ (CLSA tier-1 asing) net buy +3.98B jual NOL + tape bullish BSR 3.67 — ada buyer kuat, tapi tertutup distribusi UBS massif",
+      "ticker": "ITMG",
+      "confidence": 82,
+      "verdict": "REJECT",
+      "timestamp": "2026-12-18T18:06:46.110877"
+    },
+    "BREN": {
+      "reason": "RX (Macquarie) net sell -263B hari ini (jual NOL beli), AK (UBS) net sell -15B, ZP/YU/HD tier-1 semua net sell; distribusi tier-1 masif berlawanan NI beli — sinyal MIXED = no edge.",
+      "risk_flags": [
+        "RX (Macquarie) net sell -262.9B/1d, buy=0 — distribusi murni institusi tier-1 asing, frekuensi 2988 lot besar terselubung",
+        "ZP (Maybank) net sell -26.3B/1d + YU (CGS) net sell -21.5B/1d + AK (UBS) net sell -15B/1d — distribusi tier-1 berlapis",
+        "HD (KGI) net sell -17.5B/1d, low-freq high-value sell (101 freq vs vol besar) = institusi buang lot besar",
+        "BID_WALL_TRAP: b/o L1 = 3481x (557K lot bid vs 160 lot offer) TAPI harga -6.1% hari ini — bid umpan/jebakan sesuai aturan Hengky; kedalaman buku terbalik (depth bid 38K < depth offer 55K, ratio 0.69) konfirmasi trap",
+        "Tape distribusi di 2440 (-22.6M net vol) dekat close 2460 — bandar buang di level bawah = breakdown signal",
+        "Volume 3.6x avg (165M vs avg 45M) TANPA akumulasi bersih = distribusi volume climax",
+        "Float TIGHT 12.59% — exit risk sangat tinggi kalau bandar keluar duluan, ritel nyangkut",
+        "Tidak ada katalis terjadwal (NO_SCHEDULED_CATALYST) — tidak ada alasan fundamental untuk kontra-trend"
+      ],
+      "key_strength": "NI (BNI Sekuritas) net beli +235.8B/1d dan CC (Mandiri) +30.1B/1d — tapi ini lokal vs distribusi asing tier-1 yang jauh lebih besar; DP (DBS) beli 22.2B dengan jual NOL menarik, namun tenggelam oleh RX -263B",
+      "ticker": "BREN",
+      "confidence": 92,
+      "verdict": "REJECT",
+      "timestamp": "2026-12-18T18:07:09.965568"
+    }
+  }
+}
